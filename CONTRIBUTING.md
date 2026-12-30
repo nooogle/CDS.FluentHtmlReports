@@ -53,7 +53,7 @@ dotnet run --project ConsoleTest
 
 ## Coding Guidelines
 
-This project follows the guidelines in `.github/copilot-instructions.md`:
+This project follows these guidelines:
 
 ### Style
 - Use Allman braces (opening brace on new line)
@@ -72,7 +72,7 @@ This project follows the guidelines in `.github/copilot-instructions.md`:
 - HTML-encode all user content to prevent XSS
 
 ### Testing
-- Use MSTest with FluentAssertions
+- Use MSTest with AwesomeAssertions
 - Follow Arrange-Act-Assert pattern
 - Use descriptive test names (e.g., `AddParagraph_EncodesLessThan`)
 - Use `[TestCategory]` to organize tests

@@ -41,7 +41,7 @@ Closes #(issue number)
 
 ## Checklist
 
-- [ ] My code follows the project's coding guidelines (see `.github/copilot-instructions.md`)
+- [ ] My code follows the project's coding guidelines (see `CONTRIBUTING.md`)
 - [ ] I have performed a self-review of my code
 - [ ] I have added XML documentation for public APIs
 - [ ] I have added tests that prove my fix is effective or that my feature works
