@@ -3,7 +3,7 @@ name: Release
 on:
   push:
     tags:
-      - 'V*.*.*'  # Trigger on version tags like V1.0.0, V2.1.3, etc.
+      - 'v*.*.*'  # Trigger on version tags like v2.0.0
   workflow_dispatch:
     inputs:
       version:
@@ -36,9 +36,7 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
       with:
-        dotnet-version: |
-          8.0.x
-          10.0.x
+        dotnet-version: '10.0.x'
     
     - name: Restore dependencies
       run: dotnet restore
@@ -47,7 +45,7 @@ jobs:
       run: dotnet build --configuration Release --no-restore
     
     - name: Run tests
-      run: dotnet test --configuration Release --no-build --verbosity normal
+      run: dotnet test --configuration Release --no-build
     
     - name: Pack NuGet package
       run: dotnet pack CDS.FluentHtmlReports/CDS.FluentHtmlReports.csproj --configuration Release --no-build --output ./artifacts
@@ -56,7 +54,7 @@ jobs:
       id: get_version
       run: |
         if [[ "${{ github.ref }}" == refs/tags/* ]]; then
-          VERSION=${GITHUB_REF#refs/tags/V}
+          VERSION=${GITHUB_REF#refs/tags/v}
         else
           VERSION="${{ github.event.inputs.version }}"
         fi

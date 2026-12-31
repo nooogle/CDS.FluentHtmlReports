@@ -4,7 +4,7 @@ How to publish a new version of CDS.FluentHtmlReports.
 
 ## How it works
 
-Pushing a tag matching `V*.*.*` runs [`.github/workflows/release.yml`](.github/workflows/release.yml), which:
+Pushing a tag matching `v*.*.*` runs [`.github/workflows/release.yml`](.github/workflows/release.yml), which:
 
 1. Builds and runs all tests (Release configuration)
 2. Packs the NuGet package — the version comes from the tag via [MinVer](https://github.com/adamralph/minver)
@@ -22,7 +22,7 @@ Already done for this repo; listed so it can be checked or rebuilt.
 
 ## Versioning
 
-[Semantic Versioning](https://semver.org/), tagged as `V{MAJOR}.{MINOR}.{PATCH}` with an **uppercase `V`** — a lowercase `v` tag does not trigger the workflow.
+[Semantic Versioning](https://semver.org/), tagged as `v{MAJOR}.{MINOR}.{PATCH}` with an **lowercase `v`** — an uppercase `V` tag does not trigger the workflow.
 
 - **MAJOR** — breaking API or behaviour changes
 - **MINOR** — new features, backward compatible
@@ -48,9 +48,9 @@ If a release changes behaviour in a way users must act on, edit the GitHub Relea
    ```bash
    git checkout master
    git pull
-   git tag --list "V*" --sort=-v:refname   # find the latest
-   git tag V1.2.3
-   git push origin V1.2.3
+   git describe --tags --abbrev=0 --match "[vV]*"   # find the latest
+   git tag v1.2.3
+   git push origin v1.2.3
    ```
 3. Watch the run: https://github.com/nooogle/CDS.FluentHtmlReports/actions/workflows/release.yml
 4. Verify:
@@ -62,8 +62,8 @@ Never delete and re-push a published tag — nuget.org will not accept the same 
 ## Pre-release versions
 
 ```bash
-git tag V1.2.3-beta.1
-git push origin V1.2.3-beta.1
+git tag v1.2.3-beta.1
+git push origin v1.2.3-beta.1
 ```
 
 MinVer marks the package as a pre-release. The GitHub Release is still created as a normal release; edit it and tick *Set as a pre-release* if needed.
@@ -78,7 +78,7 @@ NuGet packages cannot be deleted, only unlisted:
 
 ## Troubleshooting
 
-- **Workflow didn't start** — check the tag starts with an uppercase `V` and was pushed (`git push origin <tag>`; a plain `git push` does not push tags).
+- **Workflow didn't start** — check the tag starts with a lowercase `v` and was pushed (`git push origin <tag>`; a plain `git push` does not push tags).
 - **Version isn't what you expected** — MinVer needs the tags locally: `git fetch --tags`. CI checks out with `fetch-depth: 0` for the same reason.
 - **NuGet login fails** — check the trusted publishing policy on nuget.org still matches the repository, workflow file name and environment, and that `NUGET_USER` is set.
 - **NuGet push reports the version exists** — the push uses `--skip-duplicate`, so re-running an already-published tag succeeds without publishing anything. Cut a new version instead.
