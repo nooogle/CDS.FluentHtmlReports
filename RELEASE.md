@@ -22,7 +22,7 @@ Already done for this repo; listed so it can be checked or rebuilt.
 
 ## Versioning
 
-[Semantic Versioning](https://semver.org/), tagged as `v{MAJOR}.{MINOR}.{PATCH}` with an **lowercase `v`** — an uppercase `V` tag does not trigger the workflow.
+[Semantic Versioning](https://semver.org/), tagged as `v{MAJOR}.{MINOR}.{PATCH}` with a **lowercase `v`** — an uppercase `V` tag does not trigger the workflow.
 
 - **MAJOR** — breaking API or behaviour changes
 - **MINOR** — new features, backward compatible
