@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-A .NET library (`net8.0` and `net10.0`) that builds a self-contained HTML report through a fluent API.
+A .NET library (`net10.0`) that builds a self-contained HTML report through a fluent API.
 `README.md` covers use. Read `RELEASE.md` before releasing.
 
 ## Commands

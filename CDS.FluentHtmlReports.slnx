@@ -4,7 +4,6 @@
     <File Path=".github/dependabot.yml" />
     <File Path=".github/FUNDING.yml" />
     <File Path=".github/pull_request_template.md" />
-    <File Path=".github/SETUP.md" />
     <File Path="LICENSE.txt" />
     <File Path="README.md" />
   </Folder>
